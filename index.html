@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Direito Constitucional – Área Fiscal (CEBRASPE)</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            height: 56px;
+            background-color: #111827;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 16px;
+        }
+
+        header h1 {
+            font-size: 14px;
+            font-weight: normal;
+            margin: 0;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            background: #2563eb;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .audio-container {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 8px 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        iframe {
+            width: 100%;
+            height: calc(100% - 56px - 64px);
+            border: none;
+            background-color: #ffffff;
+        }
+
+        /* Overlay autoplay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17,24,39,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .overlay button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 16px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .overlay button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay">
+        <button onclick="ativarAudio()">▶ Ativar áudio</button>
+    </div>
+
+    <header>
+        <h1>Direito Constitucional – Área Fiscal (CEBRASPE)</h1>
+        <a href="ESTUDO - DIREITO CONSTITUCIONAL - CEBRASPE - AREA FISCAL - 2018 A 2025 - CONTEÚDO DO EDITAL SEFAZ.pdf" download>
+            ⬇ PDF
+        </a>
+    </header>
+
+    <div class="audio-container">
+        <audio id="player" controls preload="auto">
+            <source src="5d8d89f0-a58a-4adb-8b34-d5b35fdb396d.mp3" type="audio/mpeg">
+            Seu navegador não suporta áudio.
+        </audio>
+    </div>
+
+    <iframe
+        src="ESTUDO - DIREITO CONSTITUCIONAL - CEBRASPE - AREA FISCAL - 2018 A 2025 - CONTEÚDO DO EDITAL SEFAZ.pdf"
+        loading="lazy">
+    </iframe>
+
+    <script>
+        function ativarAudio() {
+            const audio = document.getElementById('player');
+            audio.muted = false;
+            audio.play();
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
